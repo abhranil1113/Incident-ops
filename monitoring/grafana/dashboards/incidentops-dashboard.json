@@ -1,0 +1,43 @@
+{
+  "title": "IncidentOps Overview",
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "HTTP Requests",
+      "targets": [
+        {
+          "expr": "rate(incidentops_http_requests_total[5m])"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Incidents Created",
+      "targets": [
+        {
+          "expr": "rate(incidentops_incidents_created_total[5m])"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Alerts Received",
+      "targets": [
+        {
+          "expr": "rate(incidentops_alerts_received_total[5m])"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Notifications Sent",
+      "targets": [
+        {
+          "expr": "rate(incidentops_notifications_sent_total[5m])"
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 39,
+  "version": 1
+}

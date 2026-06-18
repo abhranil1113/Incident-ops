@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: incidentops-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: incidentops-api
+  template:
+    metadata:
+      labels:
+        app: incidentops-api
+    spec:
+      containers:
+        - name: api
+          image: incidentops:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: incidentops-config
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health/live
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health/ready
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
